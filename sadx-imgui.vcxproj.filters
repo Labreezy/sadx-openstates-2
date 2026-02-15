@@ -48,6 +48,75 @@
     <ClInclude Include="imgui\imstb_truetype.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="savestate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\AudioFile.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\d3d8types.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\FunctionHook.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\MemAccess.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\ninja.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\njdef.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXEnums.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXEnumsNew.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXFunctions.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXFunctionsNew.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXModelsNew.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXModInfo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXModLoader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXMotionsNew.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXStructs.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXStructsNew.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXVariables.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXVariablesNew.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\ScaleInfo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\UsercallFunctionHandler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\WeightInfo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="amystats.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="imgui_impl_dx8.cpp">
@@ -75,6 +144,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="imgui\backends\imgui_impl_win32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="savestate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="amystats.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

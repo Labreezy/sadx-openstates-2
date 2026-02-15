@@ -24,7 +24,7 @@
     <ProjectGuid>{25c00ca3-b735-47a8-af7d-2236e78de858}</ProjectGuid>
     <RootNamespace>sadximgui</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
-    <ProjectName>sadx-imgui-template</ProjectName>
+    <ProjectName>sadx-openstates2</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -147,6 +147,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="amystats.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="hooks.h" />
     <ClInclude Include="imgui\backends\imgui_impl_win32.h" />
@@ -158,8 +159,31 @@
     <ClInclude Include="imgui\imstb_truetype.h" />
     <ClInclude Include="imgui_impl_dx8.h" />
     <ClInclude Include="mod.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\AudioFile.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\d3d8types.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\FunctionHook.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\MemAccess.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\ninja.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\njdef.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXEnums.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXEnumsNew.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXFunctions.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXFunctionsNew.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXModelsNew.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXModInfo.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXModLoader.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXMotionsNew.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXStructs.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXStructsNew.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXVariables.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\SADXVariablesNew.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\ScaleInfo.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\UsercallFunctionHandler.h" />
+    <ClInclude Include="sadx-mod-loader\SADXModLoader\include\WeightInfo.h" />
+    <ClInclude Include="savestate.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="amystats.cpp" />
     <ClCompile Include="hooks.cpp" />
     <ClCompile Include="imgui\backends\imgui_impl_win32.cpp" />
     <ClCompile Include="imgui\imgui.cpp" />
@@ -169,6 +193,7 @@
     <ClCompile Include="imgui\imgui_widgets.cpp" />
     <ClCompile Include="imgui_impl_dx8.cpp" />
     <ClCompile Include="mod.cpp" />
+    <ClCompile Include="savestate.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
