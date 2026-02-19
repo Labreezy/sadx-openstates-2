@@ -181,6 +181,7 @@
     <ClInclude Include="sadx-mod-loader\SADXModLoader\include\UsercallFunctionHandler.h" />
     <ClInclude Include="sadx-mod-loader\SADXModLoader\include\WeightInfo.h" />
     <ClInclude Include="savestate.h" />
+    <ClInclude Include="utils.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="amystats.cpp" />
@@ -194,6 +195,7 @@
     <ClCompile Include="imgui_impl_dx8.cpp" />
     <ClCompile Include="mod.cpp" />
     <ClCompile Include="savestate.cpp" />
+    <ClCompile Include="utils.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

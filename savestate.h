@@ -6,7 +6,7 @@
 
 DataPointer(uint32_t, FreeCamXRotation, 0x3B2C968);
 DataPointer(uint32_t, FreeCamYRotation, 0x3B2C96C);
-static uint8_t currentSavestate;
+static uint8_t currentSaveState = 0;
 #pragma pack(push, 1)
 struct PartialAnimThing
 {
@@ -57,8 +57,11 @@ struct save_struct {
 
 class SaveStates {
 	public: 
-		SaveStates() {}
+		SaveStates() {
+			this->currentSaveState = 0;
+		}
 		static SaveStates* instance;
+		uint8_t currentSaveState;
 		save_struct slots[9];
 		static bool isTabOpen;
 		void saveToSlot();

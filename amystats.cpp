@@ -3,12 +3,12 @@
 #include "imgui.h"
 
 bool actionIsAirborne(char action) {
-	return (action == 5 || action == 21 || action == 22);
+	return (action == 5 || action == 8 || action == 21 || action == 22);
 }
 
 void AmyStats::update(EntityData1 *data, CharObj2 *obj)
 {
-	if (!data) {
+	if (!data || GameState != 15) {
 		return;
 	}
 	if (!this->isAirborne && actionIsAirborne(data->Action)) {
@@ -31,15 +31,15 @@ void AmyStats::update(EntityData1 *data, CharObj2 *obj)
 }
 void AmyStats::RenderTab() {
 	if (ImGui::BeginTabItem("Amy Stats")) {
-		if (IsIngame() && CurrentCharacter == Characters_Amy) {
+		if (GameState == 15 || GameState == 16 && CurrentCharacter == Characters_Amy) {
 			ImGui::Text("Current Action: %d", this->lastAction);
 			ImGui::Text("Last Jump Average Speed: %.03f", this->lastAvgFspeed);
 		}
 		else if(IsIngame()) {
-			ImGui::Text("Not Amy");
+			ImGui::Text("Gamestate: %d", GameState);
 		}
 		else {
-			ImGui::Text("Not Ingame");
+			ImGui::Text("Gamestate: %d", GameState);
 		}
 		ImGui::EndTabItem();
 	}

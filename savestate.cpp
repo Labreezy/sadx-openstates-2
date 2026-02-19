@@ -5,7 +5,7 @@
 
 
 const char slot_count = 9;
-static uint8_t currentSaveState = 0;
+
 
 
 
@@ -15,41 +15,41 @@ void SaveStates::saveToSlot() {
 	CharObj2* co2 = CharObj2Ptrs[0];
 	EntityData1* data = EntityData1Ptrs[0];
 	if (!data) return;
-	this->slots[currentSaveState].position = data->Position;
-	this->slots[currentSaveState].rotation = data->Rotation;
-	this->slots[currentSaveState].speed = co2->Speed;
-	this->slots[currentSaveState].hoverFrames = co2->JumpTime;
+	this->slots[this->currentSaveState].position = data->Position;
+	this->slots[this->currentSaveState].rotation = data->Rotation;
+	this->slots[this->currentSaveState].speed = co2->Speed;
+	this->slots[this->currentSaveState].hoverFrames = co2->JumpTime;
 	
-	this->slots[currentSaveState].timeF = TimeFrames;
-	this->slots[currentSaveState].timeS = TimeSeconds;
-	this->slots[currentSaveState].timeM = TimeMinutes;
-	this->slots[currentSaveState].action = data->Action;
-	this->slots[currentSaveState].next_action = data->NextAction;
-	this->slots[currentSaveState].status = data->Status;
-	this->slots[currentSaveState].unk_entitydata1 = data->Unknown;
-	this->slots[currentSaveState].invuln_time = data->InvulnerableTime;
+	this->slots[this->currentSaveState].timeF = TimeFrames;
+	this->slots[this->currentSaveState].timeS = TimeSeconds;
+	this->slots[this->currentSaveState].timeM = TimeMinutes;
+	this->slots[this->currentSaveState].action = data->Action;
+	this->slots[this->currentSaveState].next_action = data->NextAction;
+	this->slots[this->currentSaveState].status = data->Status;
+	this->slots[this->currentSaveState].unk_entitydata1 = data->Unknown;
+	this->slots[this->currentSaveState].invuln_time = data->InvulnerableTime;
 
-	this->slots[currentSaveState].freecamXRot = FreeCamXRotation;
-	this->slots[currentSaveState].freecamYRot = FreeCamYRotation;
-	this->slots[currentSaveState].camPosition = Camera_Data1->Position;
-	this->slots[currentSaveState].camRotation = Camera_Data1->Rotation;
+	this->slots[this->currentSaveState].freecamXRot = FreeCamXRotation;
+	this->slots[this->currentSaveState].freecamYRot = FreeCamYRotation;
+	this->slots[this->currentSaveState].camPosition = Camera_Data1->Position;
+	this->slots[this->currentSaveState].camRotation = Camera_Data1->Rotation;
 
-	this->slots[currentSaveState].level = CurrentLevel;
-	this->slots[currentSaveState].character = CurrentCharacter;
-	this->slots[currentSaveState].act = CurrentAct;
+	this->slots[this->currentSaveState].level = CurrentLevel;
+	this->slots[this->currentSaveState].character = CurrentCharacter;
+	this->slots[this->currentSaveState].act = CurrentAct;
 
-	this->slots[currentSaveState].lives = Lives;
-	this->slots[currentSaveState].rings = Rings;
+	this->slots[this->currentSaveState].lives = Lives;
+	this->slots[this->currentSaveState].rings = Rings;
 
 	AnimThing tempAnimData = co2->AnimationThing;
-	memcpy(&(this->slots[currentSaveState].animationData), &tempAnimData, sizeof(PartialAnimThing));
-	if (!this->slots[currentSaveState].initialized) {
-		this->slots[currentSaveState].initialized = true;
+	memcpy(&(this->slots[this->currentSaveState].animationData), &tempAnimData, sizeof(PartialAnimThing));
+	if (!this->slots[this->currentSaveState].initialized) {
+		this->slots[this->currentSaveState].initialized = true;
 	}
 }
 
 void SaveStates::loadFromSlot() {
-	save_struct data = this->slots[currentSaveState];
+	save_struct data = this->slots[this->currentSaveState];
 	if (!data.initialized) {
 		return;
 	}
@@ -97,16 +97,16 @@ void SaveStates::loadFromSlot() {
 
 void SaveStates::RenderTab() {
 	if (ImGui::BeginTabItem("Savestate Controls")) {
-		ImGui::Text("Current Slot: %d", currentSaveState + 1);
+		ImGui::Text("Current Slot: %d", this->currentSaveState + 1);
 		if (ImGui::ArrowButton("##LeftArrow", ImGuiDir_Left)) {
-			if (currentSaveState > 0) {
-				currentSaveState--;
+			if (this->currentSaveState > 0) {
+				this->currentSaveState--;
 			}
 		}
 		ImGui::SameLine();
 		if (ImGui::ArrowButton("##RightArrow", ImGuiDir_Right)) {
-			if (currentSaveState < slot_count - 1) {
-				currentSaveState++;
+			if (this->currentSaveState < slot_count - 1) {
+				this->currentSaveState++;
 			}
 		}
 		if (!(IsIngame() && GameState == 15)) {

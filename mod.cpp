@@ -1,5 +1,6 @@
 #include "mod.h"
 #include "hooks.h"
+#include "utils.h"
 #include "savestate.h"
 #include "amystats.h"
 #include "imgui.h"
@@ -37,6 +38,7 @@ extern "C"
 		ImGui::NewFrame();
 		ImGui::Begin("SADX Swiss Army Knif");
 		ImGui::BeginTabBar("Knifs");
+		renderGeneralStatsTab();
 		states->RenderTab();
 		amyStats->RenderTab();
 		ImGui::EndTabBar();
@@ -57,20 +59,36 @@ extern "C"
 	}
 	__declspec(dllexport) void __cdecl OnInput() {
 		if (IsIngame() && GameState == 15) {
-			if (ControllerPointers[0]->PressedButtons & Buttons_Left) {
-				states->saveToSlot();
+			for (int i = 0; i < 4; i++) {
+				uint32_t buttons = 0;
+				if (ControllersRaw[i].PressedButtons) {
+					PrintDebug("Raw Controller index %d in use", i);
+					buttons = ControllersRaw[i].PressedButtons;
+				}
+				else if (ControllerPointers[i]->PressedButtons) {
+					PrintDebug("Controller index %d in use", i);
+					buttons = ControllerPointers[i]->PressedButtons;
+				}
+				if (buttons & Buttons_Left) {
+					states->saveToSlot();
+					break;
+				}
+				if (buttons & Buttons_Right) {
+					states->loadFromSlot();
+					break;
+				}
+				if (buttons & Buttons_Up) {
+					if (states->currentSaveState + 1 < 9)
+						states->currentSaveState++;
+					break;
+				}
+				if (buttons & Buttons_Down) {
+					if (states->currentSaveState > 0)
+						states->currentSaveState--;
+					break;
+				}
 			}
-			else if (ControllerPointers[0]->PressedButtons & Buttons_Right) {
-				states->loadFromSlot();
-			}
-			else if (ControllerPointers[0]->PressedButtons & Buttons_Up) {
-				if (currentSavestate + 1 < 9)
-					currentSavestate++;
-			}
-			else if (ControllerPointers[0]->PressedButtons & Buttons_Down) {
-				if(currentSavestate > 0)
-					currentSavestate--;
-			}
+			
 		}
 		}
 	__declspec(dllexport) ModInfo SADXModInfo = { ModLoaderVer };
